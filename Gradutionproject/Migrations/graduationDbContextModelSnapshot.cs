@@ -210,6 +210,9 @@ namespace Gradutionproject.Migrations
                     b.Property<int>("CourseId")
                         .HasColumnType("int");
 
+                    b.Property<int>("NumberOfQuestion")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("QuizDate")
                         .HasColumnType("datetime2");
 
