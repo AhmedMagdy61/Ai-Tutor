@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Gradutionproject.Migrations
 {
     [DbContext(typeof(graduationDbContext))]
-    [Migration("20250611043558_DeleteAdmin")]
-    partial class DeleteAdmin
+    [Migration("20250618232749_InitialMigration")]
+    partial class InitialMigration
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -23,6 +23,40 @@ namespace Gradutionproject.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder, 1L, 1);
+
+            modelBuilder.Entity("Gradutionproject.Models.Admin", b =>
+                {
+                    b.Property<int>("AdminId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AdminId"), 1L, 1);
+
+                    b.Property<string>("AdminPassword")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("AdminId");
+
+                    b.ToTable("Admins");
+
+                    b.HasData(
+                        new
+                        {
+                            AdminId = 1,
+                            AdminPassword = "123456",
+                            Email = "Eslam@admin.com",
+                            Username = "Eslam"
+                        });
+                });
 
             modelBuilder.Entity("Gradutionproject.Models.ApplicationUser", b =>
                 {
@@ -109,6 +143,9 @@ namespace Gradutionproject.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
+                    b.Property<int>("AdminId")
+                        .HasColumnType("int");
+
                     b.Property<string>("ImageName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -119,7 +156,18 @@ namespace Gradutionproject.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AdminId");
+
                     b.ToTable("Courses");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AdminId = 1,
+                            ImageName = "default.jpg",
+                            Title = "Test Course"
+                        });
                 });
 
             modelBuilder.Entity("Gradutionproject.Models.Lecture", b =>
@@ -129,6 +177,9 @@ namespace Gradutionproject.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<int>("AdminId")
+                        .HasColumnType("int");
 
                     b.Property<int>("CourseId")
                         .HasColumnType("int");
@@ -142,6 +193,8 @@ namespace Gradutionproject.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AdminId");
 
                     b.HasIndex("CourseId");
 
@@ -157,6 +210,9 @@ namespace Gradutionproject.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
                     b.Property<int>("CourseId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("NumberOfQuestion")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("QuizDate")
@@ -190,6 +246,9 @@ namespace Gradutionproject.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
+                    b.Property<int>("AdminId")
+                        .HasColumnType("int");
+
                     b.Property<string>("FileName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -202,6 +261,8 @@ namespace Gradutionproject.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AdminId");
 
                     b.HasIndex("LectureId");
 
@@ -341,13 +402,32 @@ namespace Gradutionproject.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Gradutionproject.Models.Course", b =>
+                {
+                    b.HasOne("Gradutionproject.Models.Admin", "Admin")
+                        .WithMany("Courses")
+                        .HasForeignKey("AdminId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Admin");
+                });
+
             modelBuilder.Entity("Gradutionproject.Models.Lecture", b =>
                 {
+                    b.HasOne("Gradutionproject.Models.Admin", "Admin")
+                        .WithMany("Lectures")
+                        .HasForeignKey("AdminId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Gradutionproject.Models.Course", "Course")
                         .WithMany("Lectures")
                         .HasForeignKey("CourseId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Admin");
 
                     b.Navigation("Course");
                 });
@@ -373,11 +453,19 @@ namespace Gradutionproject.Migrations
 
             modelBuilder.Entity("Gradutionproject.Models.Section", b =>
                 {
+                    b.HasOne("Gradutionproject.Models.Admin", "Admin")
+                        .WithMany("Sections")
+                        .HasForeignKey("AdminId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Gradutionproject.Models.Lecture", "Lecture")
                         .WithMany("Sections")
                         .HasForeignKey("LectureId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Admin");
 
                     b.Navigation("Lecture");
                 });
@@ -431,6 +519,15 @@ namespace Gradutionproject.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Gradutionproject.Models.Admin", b =>
+                {
+                    b.Navigation("Courses");
+
+                    b.Navigation("Lectures");
+
+                    b.Navigation("Sections");
                 });
 
             modelBuilder.Entity("Gradutionproject.Models.ApplicationUser", b =>
