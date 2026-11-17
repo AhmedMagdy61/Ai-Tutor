@@ -1,0 +1,12 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# User-specific files
+.vs/
+*.user
+*.suo
+
+# Sensitive configuration
+**/appsettings.json
+**/appsettings.Development.json
