@@ -2,7 +2,6 @@
 
 A RESTful backend for **AI Tutor**, a graduation project built with ASP.NET Core Web API. It manages courses, lectures and sections (with PDF file uploads), student accounts with email verification, and quiz results, and serves the lecture and section PDFs to a client app.
 
-> Screenshots: _add Swagger UI / app screenshots here (e.g. `docs/swagger.png`)_
 
 ## Features
 
