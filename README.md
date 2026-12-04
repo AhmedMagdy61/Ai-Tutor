@@ -2,7 +2,6 @@
 
 A RESTful backend for **AI Tutor**, a graduation project built with ASP.NET Core Web API. It manages courses, lectures and sections (with PDF file uploads), student accounts with email verification, and quiz results, and serves the lecture and section PDFs to a client app.
 
-
 ## Features
 
 - Student registration with email verification (6-digit code sent via SMTP using MailKit)
