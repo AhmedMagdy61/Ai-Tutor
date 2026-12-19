@@ -16,12 +16,13 @@ public class EmailService
 
     private readonly string smtpServer = "smtp.gmail.com";
     private readonly int smtpPort = 587;
-    private readonly string senderEmail = "ai.tutor.sha@gmail.com"; // بريدك الحقيقي
-    private readonly string senderPassword = "fqxp swqe zrwv wuhs"; // كلمة مرور التطبيق (App Password)
+    private string senderEmail => _config["Email:Sender"] ?? "";
+    private string senderPassword => _config["Email:Password"] ?? "";
 
     public async Task SendResetPasswordEmailAsync(string toEmail, string resetLink, string subject, string code)
     {
-
+         if (string.IsNullOrWhiteSpace(senderEmail) || string.IsNullOrWhiteSpace(senderPassword))
+                throw new InvalidOperationException("Sender email or password is not configured properly.");
         var email = new MimeMessage();
         email.From.Add(MailboxAddress.Parse(senderEmail));
         email.To.Add(MailboxAddress.Parse(toEmail));
@@ -129,6 +130,8 @@ public class EmailService
     }
     public async Task SendVerificationCodeEmailAsync(string toEmail, string link, string subject, string code)
     {
+        if (string.IsNullOrWhiteSpace(senderEmail) || string.IsNullOrWhiteSpace(senderPassword))
+                throw new InvalidOperationException("Sender email or password is not configured properly.");
         var email = new MimeMessage();
         email.From.Add(MailboxAddress.Parse(senderEmail));
         email.To.Add(MailboxAddress.Parse(toEmail));
@@ -187,6 +190,8 @@ public class EmailService
     }
     public async Task SendAccountDeletedEmailAsync(string toEmail, string subject)
     {
+        if (string.IsNullOrWhiteSpace(senderEmail) || string.IsNullOrWhiteSpace(senderPassword))
+            throw new InvalidOperationException("Sender email or password is not configured properly.");
         var email = new MimeMessage();
         email.From.Add(MailboxAddress.Parse(senderEmail));
         email.To.Add(MailboxAddress.Parse(toEmail));
@@ -234,6 +239,8 @@ public class EmailService
     }
     public async Task SendProfileUpdatedEmailAsync(string toEmail, string subject)
     {
+        if (string.IsNullOrWhiteSpace(senderEmail) || string.IsNullOrWhiteSpace(senderPassword))
+            throw new InvalidOperationException("Sender email or password is not configured properly.");
         var email = new MimeMessage();
         email.From.Add(MailboxAddress.Parse(senderEmail));
         email.To.Add(MailboxAddress.Parse(toEmail));
