@@ -28,8 +28,7 @@ namespace Gradutionproject.Controllers
             {
                 AdminId = a.AdminId,
                 Username = a.Username,
-                Email = a.Email,
-                Password = a.AdminPassword
+                Email = a.Email
             });
             return Ok(adminDto);
 
@@ -45,8 +44,8 @@ namespace Gradutionproject.Controllers
             {
                 AdminId = admin.AdminId,
                 Username = admin.Username,
-                Email = admin.Email,
-                Password = admin.AdminPassword
+                Email = admin.Email
+               
 
             };
             return Ok(dto);
@@ -86,8 +85,7 @@ namespace Gradutionproject.Controllers
             {
                 AdminId = admin.AdminId,
                 Username = admin.Username,
-                Email = admin.Email,
-                Password = admin.AdminPassword
+                Email = admin.Email
             };
             return Ok(response);
         }
